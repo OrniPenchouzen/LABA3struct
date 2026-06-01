@@ -3,7 +3,10 @@
 #include <chrono>
 #include <iomanip>
 #include <vector>
-#include <windows.h>  // для QueryPerformanceCounter в VS
+#include <windows.h> 
+
+
+
 
 using namespace std;
 using namespace chrono;
@@ -17,10 +20,10 @@ int josephus_array_direct(int N, int M) {
 
     vector<bool> alive(N + 1, true);  // alive[1..N]
     int remaining = N;
-    int current = 1;  // текущая позиция (начинаем с 1)
+    int current = 1;  
 
     while (remaining > 1) {
-        // Считаем до M, пропуская уже удаленных
+        
         int count = 0;
         while (count < M) {
             if (alive[current]) {
@@ -31,11 +34,11 @@ int josephus_array_direct(int N, int M) {
             if (current > N) current = 1;
         }
 
-        // Удаляем текущего человека
+        
         alive[current] = false;
         remaining--;
 
-        // Переходим к следующему живому
+        
         if (remaining > 0) {
             do {
                 current++;
@@ -44,7 +47,7 @@ int josephus_array_direct(int N, int M) {
         }
     }
 
-    // Находим последнего живого
+    
     for (int i = 1; i <= N; i++) {
         if (alive[i]) return i;
     }
@@ -61,7 +64,7 @@ struct Node {
 int josephus_list_direct(int N, int M) {
     if (N == 1) return 1;
 
-    // Создаем циклический список
+    
     Node* head = new Node(1);
     Node* prev = head;
     for (int i = 2; i <= N; i++) {
@@ -69,20 +72,20 @@ int josephus_list_direct(int N, int M) {
         prev->next = node;
         prev = node;
     }
-    prev->next = head;  // замыкаем в кольцо
+    prev->next = head;  
 
     Node* current = head;
     Node* previous = prev;
 
     int remaining = N;
     while (remaining > 1) {
-        // Идем на M-1 шагов вперед
+        
         for (int i = 1; i < M; i++) {
             previous = current;
             current = current->next;
         }
 
-        // Удаляем current
+        
         previous->next = current->next;
         delete current;
         current = previous->next;
@@ -94,7 +97,6 @@ int josephus_list_direct(int N, int M) {
     return result;
 }
 
-// 3. Реализация через СТАНДАРТНУЮ ОЧЕРЕДЬ (queue)
 int josephus_queue_direct(int N, int M) {
     if (N == 1) return 1;
 
@@ -104,12 +106,11 @@ int josephus_queue_direct(int N, int M) {
     }
 
     while (q.size() > 1) {
-        // Перекладываем M-1 человек из головы в хвост
+        
         for (int i = 1; i < M; i++) {
             q.push(q.front());
             q.pop();
         }
-        // Удаляем M-го человека
         q.pop();
     }
 
@@ -125,7 +126,7 @@ int josephus_with_start(int N, int M, int start) {
     if (N == 1) return start;
 
     queue<int> q;
-    // Заполняем очередь начиная с start
+    
     for (int i = start; i <= N; i++) {
         q.push(i);
     }
@@ -146,14 +147,14 @@ int josephus_with_start(int N, int M, int start) {
 
 // Решение пункта (b) через очередь
 int solve_b_queue(int N, int M, int L) {
-    // Находим L0 - последний оставшийся при старте с 1
+    
     int L0 = josephus_queue_direct(N, M);
 
-    // Вычисляем стартовую позицию
-    // Формула: start = (L - L0 + N - 1) % N + 1
+    
+    : start = (L - L0 + N - 1) % N + 1
     int start = (L - L0 + N - 1) % N + 1;
 
-    // Обработка случая, когда остаток от деления дал 0
+    
     if (start <= 0) start += N;
 
     return start;
@@ -177,7 +178,6 @@ int solve_b_list(int N, int M, int L) {
 
 // ==================== ФУНКЦИИ ДЛЯ ТЕСТИРОВАНИЯ ====================
 
-// Функция для замера времени в Visual Studio
 long long get_time_ms() {
     LARGE_INTEGER frequency, time;
     QueryPerformanceFrequency(&frequency);
@@ -193,7 +193,7 @@ void test_performance() {
         << setw(20) << "Queue (мс)" << endl;
     cout << string(80, '-') << endl;
 
-    // Тестовые данные (для VS берем поменьше, чтобы не ждать долго)
+    
     int test_cases[][2] = { {100, 3}, {500, 5}, {1000, 7}, {2000, 10} };
 
     for (auto& test : test_cases) {
@@ -220,7 +220,7 @@ void test_performance() {
             << setw(20) << time_list
             << setw(20) << time_queue << endl;
 
-        // Проверка корректности (все результаты должны совпадать)
+
         if (result_array != result_list || result_list != result_queue) {
             cout << "ОШИБКА: результаты не совпадают!\n";
             cout << "  Массив: " << result_array << ", Список: " << result_list
