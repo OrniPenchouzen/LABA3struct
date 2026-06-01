@@ -384,7 +384,7 @@ int main() {
         cout << "\nПроверка: при старте с " << start << " последний остается " << verification;
         cout << (verification == L ? " [OK]" : " [ERROR]") << endl;
     }
-
+    cout << "\nЗыков Алексей Александрович 020303-АИСа-о25";
     cout << "\nНажмите Enter для выхода...";
     cin.ignore();
     cin.get();
